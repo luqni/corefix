@@ -68,11 +68,11 @@
 
     <!-- Peringatan Stok Suku Cadang Menipis / Habis (Stok <= 1) -->
     @if(auth()->user()->hasRole(['super_admin', 'admin']))
-    <div class="bg-white overflow-hidden shadow sm:rounded-lg p-6 mb-8 border {{ $lowStockSpareParts->isNotEmpty() ? 'border-rose-200 bg-gradient-to-br from-rose-50/40 to-white' : 'border-emerald-200 bg-gradient-to-br from-emerald-50/40 to-white' }}">
+    <div class="bg-white overflow-hidden shadow sm:rounded-lg p-6 mb-8 border {{ $lowStockSpareParts->total() > 0 ? 'border-rose-200 bg-gradient-to-br from-rose-50/40 to-white' : 'border-emerald-200 bg-gradient-to-br from-emerald-50/40 to-white' }}">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-gray-100">
             <div class="flex items-center space-x-3">
-                <div class="p-2.5 rounded-lg {{ $lowStockSpareParts->isNotEmpty() ? 'bg-rose-600 text-white' : 'bg-emerald-600 text-white' }}">
-                    @if($lowStockSpareParts->isNotEmpty())
+                <div class="p-2.5 rounded-lg {{ $lowStockSpareParts->total() > 0 ? 'bg-rose-600 text-white' : 'bg-emerald-600 text-white' }}">
+                    @if($lowStockSpareParts->total() > 0)
                         <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                         </svg>
@@ -85,9 +85,9 @@
                 <div>
                     <h3 class="text-base font-bold text-gray-900 flex items-center gap-2">
                         <span>Peringatan Stok Suku Cadang Menipis / Habis (Sisa &le; 1 Pcs)</span>
-                        @if($lowStockSpareParts->isNotEmpty())
+                        @if($lowStockSpareParts->total() > 0)
                             <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-black bg-rose-100 text-rose-800 border border-rose-300">
-                                {{ $lowStockSpareParts->count() }} Item Perlu Restock
+                                {{ $lowStockSpareParts->total() }} Item Perlu Restock
                             </span>
                         @endif
                     </h3>
@@ -101,7 +101,7 @@
             </div>
         </div>
 
-        @if($lowStockSpareParts->isNotEmpty())
+        @if($lowStockSpareParts->total() > 0)
             <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead class="bg-gray-50/80 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">
@@ -154,6 +154,10 @@
                         @endforeach
                     </tbody>
                 </table>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-gray-100">
+                {{ $lowStockSpareParts->links() }}
             </div>
         @else
             <div class="flex items-center gap-3 p-4 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-800 text-xs">

@@ -9,10 +9,13 @@ use App\Models\Ticket;
 use App\Models\TicketItem;
 use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Layout;
+use Livewire\WithPagination;
 
 #[Layout('layouts.admin', ['title' => 'Dashboard Ringkasan'])]
 class Dashboard extends Component
 {
+    use WithPagination;
+
     public $dateFilter = 'all';
 
     public function applyDateFilter($query, $column = 'created_at')
@@ -434,7 +437,7 @@ class Dashboard extends Component
             ->where('stock', '<=', 1)
             ->orderBy('stock', 'asc')
             ->orderBy('name', 'asc')
-            ->get();
+            ->paginate(5);
 
         return view('livewire.admin.dashboard', [
             'pending' => $this->applyDateFilter(Ticket::query())->where('status', 'pending')->count(),
